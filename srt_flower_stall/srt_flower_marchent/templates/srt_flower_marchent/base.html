@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SRT Flower Stall{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/flower.css' %}">
+</head>
+<body>
+    <header>
+        <div class="flower-garland">
+            <img src="{% static 'images/garland.svg' %}" alt="garland" class="garland-img">
+        </div>
+        <div class="page header-inner">
+            <h1>SRT Flower Stall</h1>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/contact/">Contact</a>
+                <a href="{% url 'flowers_list' %}">Flowers</a>
+            </nav>
+        </div>
+    </header>
+    <main class="page">
+        <div class="card">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+    <footer class="page">
+        <p>Fresh flowers, delivered with care.</p>
+    </footer>
+</body>
+</html>
